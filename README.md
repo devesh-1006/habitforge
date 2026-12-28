@@ -175,3 +175,9 @@ git push -u origin main
 ```
 
 Do not add `.env`; commit `.env.example` only. GitHub Actions runs frontend checks and Java 21 Maven verification on pushes and pull requests.
+
+## Optional generative coaching
+
+Run the UI on localhost. Install Ollama locally, run `ollama pull qwen2.5:1.5b` and ensure Ollama is running at 127.0.0.1:11434. Open AI Coach with an unfinished scheduled habit. Ask a question or select Review week. Follow-ups include the previous reply. Only explicit requests send the focus habit name, last seven full days' counts under the current schedule, prompt and prior reply to this local model. Browser restrictions may block local requests from remote origins. Do not expose the server publicly.
+
+Predictions remain available without a model. Weekly counts can include days before creation. Generated advice may be wrong and cannot change your habits. Chat tests mock the HTTP response.

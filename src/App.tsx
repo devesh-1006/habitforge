@@ -1,3 +1,4 @@
+import { askLocalCoach } from "./localCoach";
 import { focusForToday } from "./coach";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
@@ -1902,6 +1903,47 @@ function AnalyticsPage({
   );
 }
 
+function LocalChat({ habit, date }: { habit: Habit; date: Date }) {
+  const [question, setQuestion] = useState("");
+  const [reply, setReply] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const week = Array.from({ length: 7 }, (_, i) => dateOffset(date, -i - 1))
+    .filter(day => habit.weekdays.includes(new Date(day + "T12:00:00").getDay()));
+  const completed = week.filter(day => habit.completedDates.includes(day)).length;
+
+  async function ask(prompt: string) {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const context = JSON.stringify({ habit: habit.name, previousSevenDays: { completed, scheduled: week.length } });
+      setReply(await askLocalCoach(context, prompt, reply));
+      setQuestion("");
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="panel" style={{ maxWidth: 520, width: "100%", padding: 18, marginTop: 18 }}
+      onSubmit={e => { e.preventDefault(); if (!busy && question.trim()) void ask(question.trim()); }}>
+      <h3>Ask your local coach</h3>
+      <p>Last seven days · {completed} of {week.length} logged on your current schedule</p>
+      <p>Uses Ollama on this device. Sends the habit name, counts, question and last reply locally.</p>
+      <input aria-label="Ask about your habit" placeholder="How can I get started?" maxLength={500}
+        style={{ width: "100%", marginBlock: 12 }} value={question} onChange={e => setQuestion(e.target.value)} />
+      <button type="submit" className="text-link" disabled={busy || !question.trim()}>Ask</button>
+      <button type="button" style={{ marginLeft: 20 }} className="text-link" disabled={busy}
+        onClick={() => void ask("Summarize the week and suggest a small next step.")}>Review week</button>
+      <div role="status" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>
+        {busy ? "Thinking locally…" : failed ? "Could not reach Ollama. Check the local setup in the README." : reply}
+      </div>
+    </form>
+  );
+}
+
 function CoachPage({ habits, currentDate }: { habits: Habit[]; currentDate: Date }) {
   const { due, pending, focus } = focusForToday(habits, currentDate);
   const habit = focus?.habit ?? pending[0];
@@ -1923,6 +1965,7 @@ function CoachPage({ habits, currentDate }: { habits: Habit[]; currentDate: Date
               : "Pick a two-minute first step and pair it with your next break."}
           </p>
           <Link className="text-link" to={`/habits/${habit.id}`}>Open habit →</Link>
+          <LocalChat key={habit.id} habit={habit} date={currentDate} />
         </>
       ) : (
         <Link className="text-link" to="/habits">Review your habits →</Link>
