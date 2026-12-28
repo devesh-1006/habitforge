@@ -1,3 +1,5 @@
+import { askLocalCoach } from "./localCoach";
+import { focusForToday } from "./coach";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
@@ -79,7 +81,7 @@ const navItems = [
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/reminders", label: "Reminders", icon: Bell },
   { to: "/analytics", label: "Insights", icon: TrendingUp },
-  { to: "/coach", label: "AI Coach", icon: Sparkles, soon: true },
+  { to: "/coach", label: "AI Coach", icon: Sparkles },
 ];
 
 function App() {
@@ -340,7 +342,7 @@ function App() {
         </a>
         <div className="workspace-label">WORKSPACE</div>
         <nav aria-label="Main navigation">
-          {navItems.map(({ to, label, icon: Icon, soon }) => (
+          {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
@@ -352,7 +354,6 @@ function App() {
             >
               <Icon size={18} />
               <span>{label}</span>
-              {soon && <span className="nav-soon">SOON</span>}
             </NavLink>
           ))}
         </nav>
@@ -523,7 +524,7 @@ function App() {
                   <AnalyticsPage analytics={analytics} habits={habits} />
                 }
               />
-              <Route path="/coach" element={<CoachPage />} />
+              <Route path="/coach" element={<CoachPage habits={habits} currentDate={currentDate} />} />
               <Route path="/profile" element={<ProfilePage user={user} />} />
               <Route
                 path="*"
@@ -1902,46 +1903,77 @@ function AnalyticsPage({
   );
 }
 
-function CoachPage() {
+function LocalChat({ habit, date }: { habit: Habit; date: Date }) {
+  const [question, setQuestion] = useState("");
+  const [reply, setReply] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const week = Array.from({ length: 7 }, (_, i) => dateOffset(date, -i - 1))
+    .filter(day => habit.weekdays.includes(new Date(day + "T12:00:00").getDay()));
+  const completed = week.filter(day => habit.completedDates.includes(day)).length;
+
+  async function ask(prompt: string) {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const context = JSON.stringify({ habit: habit.name, previousSevenDays: { completed, scheduled: week.length } });
+      setReply(await askLocalCoach(context, prompt, reply));
+      setQuestion("");
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="panel" style={{ maxWidth: 520, width: "100%", padding: 18, marginTop: 18 }}
+      onSubmit={e => { e.preventDefault(); if (!busy && question.trim()) void ask(question.trim()); }}>
+      <h3>Ask your local coach</h3>
+      <p>Last seven days · {completed} of {week.length} logged on your current schedule</p>
+      <p>Uses Ollama on this device. Sends the habit name, counts, question and last reply locally.</p>
+      <input aria-label="Ask about your habit" placeholder="How can I get started?" maxLength={500}
+        style={{ width: "100%", marginBlock: 12 }} value={question} onChange={e => setQuestion(e.target.value)} />
+      <button type="submit" className="text-link" disabled={busy || !question.trim()}>Ask</button>
+      <button type="button" style={{ marginLeft: 20 }} className="text-link" disabled={busy}
+        onClick={() => void ask("Summarize the week and suggest a small next step.")}>Review week</button>
+      <div role="status" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>
+        {busy ? "Thinking locally…" : failed ? "Could not reach Ollama. Check the local setup in the README." : reply}
+      </div>
+    </form>
+  );
+}
+
+function CoachPage({ habits, currentDate }: { habits: Habit[]; currentDate: Date }) {
+  const { due, pending, focus } = focusForToday(habits, currentDate);
+  const habit = focus?.habit ?? pending[0];
+  const weekday = currentDate.toLocaleDateString(undefined, { weekday: "long" });
   return (
     <div className="coach-page">
-      <div className="coach-orb">
-        <Sparkles size={27} />
-      </div>
-      <span className="eyebrow">A MORE THOUGHTFUL KIND OF COACH</span>
-      <h1>
-        Good habits.
-        <br />
-        <em>Human pace.</em>
-      </h1>
-      <p>
-        We're making room for a coach that helps you find a rhythm that feels
-        like yours—not another voice telling you to do more.
-      </p>
-      <div className="wip-pill">
-        <span />
-        WORK IN PROGRESS
-      </div>
-      <div className="coach-features">
-        <div>
-          <CheckCircle2 size={17} />
-          <span>Personalized habit suggestions</span>
-        </div>
-        <div>
-          <CheckCircle2 size={17} />
-          <span>Gentle weekly summaries</span>
-        </div>
-        <div>
-          <CheckCircle2 size={17} />
-          <span>Patterns that help you learn about yourself</span>
-        </div>
-        <div>
-          <CheckCircle2 size={17} />
-          <span>Realistic routine recommendations</span>
-        </div>
-      </div>
+      <div className="coach-orb"><Sparkles size={27} /></div>
+      <span className="eyebrow">AI COACH · {due - pending.length} OF {due} DONE TODAY</span>
+      <h1>{habit ? "Today’s focus" : due ? "All done today" : "A clear day"}</h1>
+      {habit ? (
+        <>
+          <h2 style={{ overflowWrap: "anywhere", maxWidth: "100%" }}>{habit.name}</h2>
+          <p>
+            {focus
+              ? `On this weekday (${weekday}), you logged ${focus.hits} of ${focus.total} recent scheduled sessions. `
+              : "Still learning your routine. Here’s the first unfinished habit on your list. "}
+            {focus && focus.score >= 0.75
+              ? "Keep your usual cue and set aside the same time today."
+              : "Pick a two-minute first step and pair it with your next break."}
+          </p>
+          <Link className="text-link" to={`/habits/${habit.id}`}>Open habit →</Link>
+          <LocalChat key={habit.id} habit={habit} date={currentDate} />
+        </>
+      ) : (
+        <Link className="text-link" to="/habits">Review your habits →</Link>
+      )}
       <div className="coach-footnote">
-        No AI analysis is running. This feature is planned for a future release.
+        The model runs in your browser. It prioritizes the lowest predicted completion
+        among unfinished habits with at least two prior occurrences of this weekday
+        in the last four weeks, using your current schedule.
       </div>
     </div>
   );
@@ -1989,7 +2021,7 @@ function ProfilePage({ user }: { user: User | null }) {
         </div>
         <div className="settings-detail">
           <span>AI Coach</span>
-          <strong>Not active · planned feature only</strong>
+          <strong>On-device habit predictions</strong>
         </div>
       </section>
     </div>
