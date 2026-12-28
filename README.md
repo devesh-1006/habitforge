@@ -1,6 +1,14 @@
 # HabitForge
 
-HabitForge is a personal habit tracker, calendar, reminders panel, and productivity dashboard. It is a single React application backed by a conventional Spring Boot REST API and PostgreSQL database. The AI Coach is deliberately a clearly labeled **Work in Progress**: it does not call an AI service, create synthetic answers, or require an API key.
+HabitForge is a personal habit tracker, calendar, reminders panel, and productivity dashboard. It is a single React application backed by a conventional Spring Boot REST API and PostgreSQL database. The AI Coach ranks unfinished habits in your browser without an API key, model download or paid service.
+
+## Try the AI Coach
+
+Open **AI Coach** at `/coach` after signing in. Select the suggested habit to view its history. Logging a completion removes it from consideration for today.
+
+A small statistical model estimates completion from the past 28 days. It combines the same weekday’s completions with two observations weighted by the overall scheduled completion rate. The lowest estimate gets priority. Suggestions use fixed wording. No habit data goes to an AI provider.
+
+The model starts counting at the first logged completion and applies the current schedule retroactively. Schedule edits and missing logs can skew estimates. Until a pending habit has two eligible past occurrences of today's weekday, the coach shows the first pending habit if none qualify.
 
 ## What is implemented
 
@@ -12,7 +20,7 @@ HabitForge is a personal habit tracker, calendar, reminders panel, and productiv
 - Responsive dark UI, keyboard-operable controls, client-side Zod validation, API error messages, confirmation prompts, empty states, and charts.
 - Flyway schema migration, OpenAPI/Swagger UI, PostgreSQL Docker Compose configuration, Java 21 Dockerfile, and GitHub Actions checks.
 
-The initial release does not include recurring events, event export/import, password reset, profile editing, server-side push/email notifications, notification delivery while the browser is closed, or AI coaching. Browser notifications are best-effort and are not a replacement for a server notification provider. Existing reminders are not automatically delivered after the app has been closed.
+The initial release does not include recurring events, event export/import, password reset, profile editing, server-side push/email notifications, notification delivery while the browser is closed. Browser notifications are best-effort and are not a replacement for a server notification provider. Existing reminders are not automatically delivered after the app has been closed.
 
 ## Requirements
 
