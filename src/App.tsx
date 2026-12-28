@@ -1,6 +1,6 @@
-import { askLocalCoach } from "./localCoach";
+import { askLocalCoach, supportsLocalCoach } from "./localCoach";
 import { focusForToday } from "./coach";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
   BrowserRouter,
@@ -1908,38 +1908,66 @@ function LocalChat({ habit, date }: { habit: Habit; date: Date }) {
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const inFlight = useRef<AbortController | null>(null);
+  const local = supportsLocalCoach(window.location.hostname);
+  useEffect(() => () => inFlight.current?.abort(), []);
   const week = Array.from({ length: 7 }, (_, i) => dateOffset(date, -i - 1))
     .filter(day => habit.weekdays.includes(new Date(day + "T12:00:00").getDay()));
   const completed = week.filter(day => habit.completedDates.includes(day)).length;
+  const review = week.length === 0
+    ? "No sessions were scheduled in the last seven full days."
+    : completed === week.length
+      ? "You logged every scheduled session. Keep the same routine."
+      : "Choose a small, repeatable first step for your next scheduled session.";
 
   async function ask(prompt: string) {
+    if (!local || inFlight.current) return;
+    const controller = new AbortController();
+    inFlight.current = controller;
     setBusy(true);
     setFailed(false);
     try {
       const context = JSON.stringify({ habit: habit.name, previousSevenDays: { completed, scheduled: week.length } });
-      setReply(await askLocalCoach(context, prompt, reply));
-      setQuestion("");
+      const result = await askLocalCoach(context, prompt, reply, { signal: controller.signal });
+      if (!controller.signal.aborted) {
+        setReply(result);
+        setQuestion("");
+      }
     } catch {
-      setFailed(true);
+      if (!controller.signal.aborted) setFailed(true);
     } finally {
-      setBusy(false);
+      if (inFlight.current === controller) {
+        inFlight.current = null;
+        if (!controller.signal.aborted) setBusy(false);
+      }
     }
+  }
+
+  function cancel() {
+    inFlight.current?.abort();
+    inFlight.current = null;
+    setBusy(false);
   }
 
   return (
     <form className="panel" style={{ maxWidth: 520, width: "100%", padding: 18, marginTop: 18 }}
       onSubmit={e => { e.preventDefault(); if (!busy && question.trim()) void ask(question.trim()); }}>
-      <h3>Ask your local coach</h3>
+      <h3>Weekly review</h3>
       <p>Last seven days · {completed} of {week.length} logged on your current schedule</p>
-      <p>Uses Ollama on this device. Sends the habit name, counts, question and last reply locally.</p>
-      <input aria-label="Ask about your habit" placeholder="How can I get started?" maxLength={500}
-        style={{ width: "100%", marginBlock: 12 }} value={question} onChange={e => setQuestion(e.target.value)} />
-      <button type="submit" className="text-link" disabled={busy || !question.trim()}>Ask</button>
-      <button type="button" style={{ marginLeft: 20 }} className="text-link" disabled={busy}
-        onClick={() => void ask("Summarize the week and suggest a small next step.")}>Review week</button>
-      <div role="status" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>
-        {busy ? "Thinking locally…" : failed ? "Could not reach Ollama. Check the local setup in the README." : reply}
-      </div>
+      <p>{review}</p>
+      {local ? <>
+        <h3>Ask your local coach</h3>
+        <p>Optional Ollama on this device. Only explicit requests send the habit name, counts, question and last reply locally.</p>
+        <input aria-label="Ask about your habit" placeholder="How can I get started?" maxLength={500}
+          style={{ width: "100%", marginBlock: 12 }} value={question} onChange={e => setQuestion(e.target.value)} />
+        <button type="submit" className="text-link" disabled={busy || !question.trim()}>Ask</button>
+        <button type="button" style={{ marginLeft: 20 }} className="text-link" disabled={busy}
+          onClick={() => void ask("Summarize the week and suggest a small next step.")}>Review week with Ollama</button>
+        {busy && <button type="button" className="text-link" style={{ marginLeft: 20 }} onClick={cancel}>Cancel</button>}
+        <div role="status" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginTop: 12 }}>
+          {busy ? "Thinking locally (up to 15 seconds)…" : failed ? "Ollama is unavailable or took too long. Your weekly review still works. Check the local setup in the README and retry." : reply}
+        </div>
+      </> : <p>Generative coaching is available only when you run HabitForge locally with Ollama. Your predictions and weekly review work without it.</p>}
     </form>
   );
 }
@@ -1971,7 +1999,7 @@ function CoachPage({ habits, currentDate }: { habits: Habit[]; currentDate: Date
         <Link className="text-link" to="/habits">Review your habits →</Link>
       )}
       <div className="coach-footnote">
-        The model runs in your browser. It prioritizes the lowest predicted completion
+        The statistical prediction runs in your browser. It prioritizes the lowest predicted completion
         among unfinished habits with at least two prior occurrences of this weekday
         in the last four weeks, using your current schedule.
       </div>

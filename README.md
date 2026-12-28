@@ -178,6 +178,6 @@ Do not add `.env`; commit `.env.example` only. GitHub Actions runs frontend chec
 
 ## Optional generative coaching
 
-Run the UI on localhost. Install Ollama locally, run `ollama pull qwen2.5:1.5b` and ensure Ollama is running at 127.0.0.1:11434. Open AI Coach with an unfinished scheduled habit. Ask a question or select Review week. Follow-ups include the previous reply. Only explicit requests send the focus habit name, last seven full days' counts under the current schedule, prompt and prior reply to this local model. Browser restrictions may block local requests from remote origins. Do not expose the server publicly.
+Run the UI on localhost. Install Ollama locally, run `ollama pull qwen2.5:1.5b` and ensure Ollama is running at 127.0.0.1:11434. Open AI Coach with an unfinished scheduled habit. Ask a question or select Review week. Follow-ups include the previous reply. Only explicit requests send the focus habit name, last seven full days' counts under the current schedule, prompt and prior reply to this local model. Generative chat is enabled only when HabitForge is opened on localhost or a loopback address; the hosted UI does not contact a visitor’s local Ollama. Requests time out after 15 seconds and can be cancelled. Cold models may need to be started before retrying. Do not expose the server publicly.
 
-Predictions remain available without a model. Weekly counts can include days before creation. Generated advice may be wrong and cannot change your habits. Chat tests mock the HTTP response.
+Predictions and a deterministic weekly review remain available without a model. Weekly counts can include days before creation. Generated advice may be wrong and cannot change your habits. Chat tests mock the HTTP response.
