@@ -1,7 +1,7 @@
 :root {
   font-family: "DM Sans", sans-serif;
   color: #edf0f2;
-  background: #101519;
+  background: #100f19;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -34,12 +34,12 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #a4e276;
+  outline: 2px solid #c1a4ff;
   outline-offset: 3px;
 }
 ::selection {
-  background: #a4e276;
-  color: #101519;
+  background: #c1a4ff;
+  color: #100f19;
 }
 .app-shell {
   min-height: 100vh;
@@ -71,11 +71,11 @@ select:focus-visible {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: #a4e276;
+  background: #c1a4ff;
   color: #152016;
 }
 .brand-light {
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .workspace-label,
 .eyebrow {
@@ -114,14 +114,14 @@ select:focus-visible {
 }
 .nav-link.active {
   background: #202a2a;
-  color: #b5eb8e;
+  color: #ded2ff;
 }
 .nav-link.active svg {
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .nav-soon {
   margin-left: auto;
-  color: #a4e276;
+  color: #c1a4ff;
   font-size: 8px;
   letter-spacing: 0.7px;
   font-weight: 700;
@@ -247,8 +247,8 @@ select:focus-visible {
   top: 6px;
   width: 7px;
   height: 7px;
-  background: #a4e276;
-  border: 1px solid #101519;
+  background: #c1a4ff;
+  border: 1px solid #100f19;
   border-radius: 50%;
 }
 .mobile-menu {
@@ -287,7 +287,7 @@ select:focus-visible {
   font-size: 13px;
 }
 .wave {
-  color: #a4e276;
+  color: #c1a4ff;
   font-size: 21px;
 }
 .button {
@@ -315,14 +315,14 @@ select:focus-visible {
 }
 .button-primary {
   color: #172017;
-  border-color: #a4e276;
-  background: #a4e276;
+  border-color: #c1a4ff;
+  background: #c1a4ff;
 }
 .button-primary:hover {
   background: #b5f08c;
 }
 .button-secondary {
-  background: #171e22;
+  background: #1c1b29;
   color: #cbd3d4;
 }
 .button-secondary:hover,
@@ -355,8 +355,8 @@ select:focus-visible {
 .metric-card {
   min-height: 135px;
   padding: 16px 17px;
-  background: #171e22;
-  border: 1px solid #293237;
+  background: #1c1b29;
+  border: 1px solid #312f43;
   border-radius: 11px;
   display: flex;
   flex-direction: column;
@@ -407,8 +407,8 @@ select:focus-visible {
   gap: 15px;
 }
 .panel {
-  border: 1px solid #293237;
-  background: #171e22;
+  border: 1px solid #312f43;
+  background: #1c1b29;
   border-radius: 11px;
   padding: 19px 20px;
 }
@@ -442,7 +442,7 @@ select:focus-visible {
   gap: 3px;
   border: 0;
   background: transparent;
-  color: #a4e276;
+  color: #c1a4ff;
   font-size: 11px;
   font-weight: 600;
   padding: 3px;
@@ -473,11 +473,11 @@ select:focus-visible {
   padding: 0;
 }
 .check-circle:hover {
-  border-color: #a4e276;
+  border-color: #c1a4ff;
 }
 .check-circle.checked {
-  background: #a4e276;
-  border-color: #a4e276;
+  background: #c1a4ff;
+  border-color: #c1a4ff;
 }
 .habit-dot {
   width: 7px;
@@ -520,7 +520,7 @@ select:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 2px;
-  background: #a4e276;
+  background: #c1a4ff;
 }
 .chart-wrap {
   height: 180px;
@@ -533,7 +533,7 @@ select:focus-visible {
   width: 28px;
   height: 28px;
   border-color: #36403f;
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .event-list {
   margin-top: 16px;
@@ -584,7 +584,7 @@ select:focus-visible {
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  background: #a4e276;
+  background: #c1a4ff;
   flex: 0 0 7px;
 }
 .reminder-bullet.overdue {
@@ -611,7 +611,7 @@ select:focus-visible {
   place-items: center;
   border: 1px solid #303b38;
   background: #202a27;
-  color: #a4e276;
+  color: #c1a4ff;
   border-radius: 10px;
   margin-bottom: 10px;
 }
@@ -641,7 +641,7 @@ select:focus-visible {
   width: 17px;
   height: 17px;
   border: 2px solid #35413f;
-  border-top-color: #a4e276;
+  border-top-color: #c1a4ff;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -690,8 +690,8 @@ select:focus-visible {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: #171e22;
-  border: 1px solid #293237;
+  background: #1c1b29;
+  border: 1px solid #312f43;
   border-radius: 8px;
 }
 .segmented button {
@@ -781,7 +781,7 @@ select:focus-visible {
   justify-content: space-between;
   color: #8d999e;
   font-size: 9px;
-  border-top: 1px solid #293237;
+  border-top: 1px solid #312f43;
   margin-top: 13px;
   padding-top: 11px;
 }
@@ -822,7 +822,7 @@ select:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a4e276;
+  background: #c1a4ff;
 }
 .calendar-note i.legend-habit {
   background: #8272c9;
@@ -858,7 +858,7 @@ select:focus-visible {
   box-shadow: none;
 }
 .fc .fc-button:focus {
-  box-shadow: 0 0 0 2px #a4e27655;
+  box-shadow: 0 0 0 2px #c1a4ff55;
 }
 .fc .fc-col-header-cell-cushion {
   padding: 9px 3px;
@@ -878,7 +878,7 @@ select:focus-visible {
   font-size: 10px;
 }
 .fc .fc-daygrid-event-dot {
-  border-color: #a4e276;
+  border-color: #c1a4ff;
 }
 .fc .fc-timegrid-slot-label-cushion,
 .fc .fc-timegrid-axis-cushion {
@@ -886,7 +886,7 @@ select:focus-visible {
   font-size: 9px;
 }
 .fc .fc-highlight {
-  background: #a4e27622;
+  background: #c1a4ff22;
 }
 .modal-backdrop {
   position: fixed;
@@ -903,7 +903,7 @@ select:focus-visible {
   width: min(470px, 100%);
   max-height: calc(100vh - 36px);
   overflow: auto;
-  background: #171e22;
+  background: #1c1b29;
   border: 1px solid #354044;
   border-radius: 13px;
   box-shadow: 0 25px 90px #0009;
@@ -951,7 +951,7 @@ select:focus-visible {
 .form-stack textarea:focus,
 .form-stack select:focus {
   border-color: #8cbc68;
-  box-shadow: 0 0 0 2px #a4e27620;
+  box-shadow: 0 0 0 2px #c1a4ff20;
 }
 .form-stack input::placeholder,
 .form-stack textarea::placeholder {
@@ -1016,7 +1016,7 @@ select:focus-visible {
   color: #b7ef93;
 }
 .weekday-pickers input:focus-visible + span {
-  outline: 2px solid #a4e276;
+  outline: 2px solid #c1a4ff;
   outline-offset: 2px;
 }
 .check-label {
@@ -1026,7 +1026,7 @@ select:focus-visible {
 .form-stack .check-label input {
   width: 15px;
   height: 15px;
-  accent-color: #a4e276;
+  accent-color: #c1a4ff;
 }
 .dialog-actions {
   display: flex;
@@ -1097,7 +1097,7 @@ select:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 13px 0;
-  border-top: 1px solid #293237;
+  border-top: 1px solid #312f43;
 }
 .reminder-info {
   flex: 1;
@@ -1157,7 +1157,7 @@ select:focus-visible {
   background: #739850;
 }
 .heat-3 {
-  background: #a4e276;
+  background: #c1a4ff;
 }
 .heatmap-grid {
   display: grid;
@@ -1177,7 +1177,7 @@ select:focus-visible {
   background: #739850;
 }
 .heat-cell.heat-3 {
-  background: #a4e276;
+  background: #c1a4ff;
 }
 .coach-page {
   min-height: calc(100vh - 180px);
@@ -1214,7 +1214,7 @@ select:focus-visible {
 }
 .coach-page h1 em {
   font-style: normal;
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .coach-page > p {
   max-width: 420px;
@@ -1258,7 +1258,7 @@ select:focus-visible {
 }
 .coach-features svg {
   flex: 0 0 16px;
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .coach-footnote {
   font-size: 10px;
@@ -1292,7 +1292,7 @@ select:focus-visible {
 .settings-detail {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid #293237;
+  border-top: 1px solid #312f43;
   padding: 13px 0;
   color: #869297;
   font-size: 11px;
@@ -1340,7 +1340,7 @@ select:focus-visible {
 }
 .art-copy h1 em {
   font-style: normal;
-  color: #a4e276;
+  color: #c1a4ff;
 }
 .art-copy > p {
   color: #9da9a3;
@@ -1362,7 +1362,7 @@ select:focus-visible {
 }
 .ring-two {
   inset: 29px;
-  border-color: #a4e27631;
+  border-color: #c1a4ff31;
 }
 .orbit-center {
   position: absolute;
@@ -1374,15 +1374,15 @@ select:focus-visible {
   border-radius: 30px;
   transform: rotate(-7deg);
   color: #c5efaa;
-  box-shadow: 0 0 60px #a4e27618;
+  box-shadow: 0 0 60px #c1a4ff18;
 }
 .orbit-dot {
   position: absolute;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #a4e276;
-  box-shadow: 0 0 18px #a4e2766a;
+  background: #c1a4ff;
+  box-shadow: 0 0 18px #c1a4ff6a;
 }
 .dot-a {
   top: 43px;
@@ -1418,7 +1418,7 @@ select:focus-visible {
   width: min(370px, 100%);
 }
 .auth-card > .eyebrow {
-  color: #a4e276;
+  color: #c1a4ff;
   font-size: 9px;
 }
 .auth-card h2 {
@@ -1449,7 +1449,7 @@ select:focus-visible {
 .auth-switch button {
   background: none;
   border: 0;
-  color: #a4e276;
+  color: #c1a4ff;
   font-weight: 600;
 }
 .auth-note {
@@ -1628,7 +1628,7 @@ select:focus-visible {
     margin-bottom: 50px;
   }
   .mobile-auth-brand .brand-light {
-    color: #a4e276;
+    color: #c1a4ff;
   }
 }
 @media (max-width: 480px) {
@@ -1730,3 +1730,31 @@ select:focus-visible {
     margin-left: 0;
   }
 }
+
+/* HabitForge twilight dashboard */
+:root,body,.app-shell{background:#100f19;color:#f4f2ff;font-family:Manrope,system-ui,sans-serif}
+.sidebar{background:#161520;border-color:#2b293b}
+.brand{font-size:22px}.brand-mark{transform:rotate(-7deg);box-shadow:0 0 22px #bc9cff28}
+.topbar{background:#100f19;border-color:#2b293b}
+.workspace-label,.metric-note,.panel-heading p,.muted,.nav-link,.breadcrumb,.eyebrow{color:#ada9c0}
+.nav-link{padding:13px;border-radius:11px;font-weight:600}.nav-link:hover{background:#272436}.nav-link.active{background:#332b50;color:#e3d9ff}
+.streak-card{background:linear-gradient(125deg,#302946,#242033);border-color:#43375a}
+.page-content{padding-top:20px}
+.welcome-row.landscape{position:relative;isolation:isolate;overflow:hidden;border:1px solid #534778;border-radius:22px;min-height:198px;padding:25px 32px;margin:0;background:#272044 url('/twilight.svg') center/cover no-repeat}
+.landscape h1{font-size:clamp(27px,2.55vw,43px);letter-spacing:-1.55px;overflow-wrap:anywhere;max-width:22ch}
+.landscape .eyebrow{color:#e8dbff;font-size:11px;letter-spacing:1.7px}
+.landscape .muted{color:#e8e1f8;font-size:14px;margin-top:8px;max-width:40ch}
+.landscape .button-primary{background:#faf7ff;color:#211839;border:none;border-radius:12px;box-shadow:0 4px 22px #15102830;font-weight:750;flex-shrink:0}
+.landscape .button-primary:hover{background:#e7dfff}
+.wave{color:#ffce9c}
+.page-stack{gap:18px}.panel,.metric-card,.habit-card{background:#1c1b29;border:1px solid #312f43;border-radius:17px}
+.metric-card{position:relative;justify-content:center;min-height:130px;padding:18px}
+.metric-icon{position:absolute;top:14px;right:14px;border-radius:50%;width:33px;height:33px}
+.metric-label{font-weight:650;color:#cac6db;font-size:12px;padding-right:29px}
+.metric-card>strong{font-size:28px;letter-spacing:-1px;margin:6px 0 0}
+.metric-note{font-size:11px}.metric-icon.green{background:#233a39;color:#74dfbf}
+.panel-heading h2,.habit-card h2{font-size:17px;letter-spacing:-.45px}.panel-heading p{font-size:12px}
+.today-item,.event-row{border-color:#333143}.today-item{min-height:57px}
+.panel input,.panel select{background:#282638;border:1px solid #44405a;color:white;padding:10px;border-radius:8px}
+@media(max-width:980px){.welcome-row.landscape{background-position:64% center}.metric-icon{position:static}.metric-label{padding:0}.metric-card{padding:14px}.landscape .muted{max-width:28ch}}
+@media(max-width:760px){.page-content{padding-top:14px}.welcome-row.landscape{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background-image:linear-gradient(90deg,#221a45f0,#221a4570 63%,transparent),url('/twilight.svg');background-position:73% center;padding:20px;gap:14px;min-height:210px}.landscape h1{font-size:26px;max-width:16ch}.landscape .muted{display:none}.landscape .button-primary{width:auto;height:36px;font-size:12px;padding:0 14px}.metric-card{min-height:115px}.metric-icon{position:absolute;top:11px;right:10px;width:23px;height:23px}.metric-icon svg{width:14px}.metric-label{font-size:11px;padding-right:18px}.metric-card>strong{font-size:23px}.metric-note{font-size:10px}.page-stack{gap:13px}}

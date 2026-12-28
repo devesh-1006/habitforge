@@ -788,7 +788,7 @@ function Dashboard({
     .slice(0, 3);
   return (
     <div className="page-stack">
-      <div className="welcome-row">
+      <div className="welcome-row landscape">
         <div>
           <span className="eyebrow">
             {new Intl.DateTimeFormat(undefined, {
@@ -804,7 +804,7 @@ function Dashboard({
             <span className="wave">✦</span>
           </h1>
           <p className="muted">
-            A little intention goes a long way. Let's make today count.
+            {analytics?.scheduledToday ? `${analytics.completedToday} of ${analytics.scheduledToday} habits complete today` : "Your schedule is clear today."}
           </p>
         </div>
         <button className="button button-primary" onClick={onAddHabit}>
@@ -851,7 +851,7 @@ function Dashboard({
           <div className="panel-heading">
             <div>
               <h2>Today's habits</h2>
-              <p>Show up for the things that matter.</p>
+              <p>Check off a habit to update your streak.</p>
             </div>
             <NavLink to="/habits" className="text-link">
               All habits <ChevronRight size={15} />
@@ -908,7 +908,7 @@ function Dashboard({
         <section className="panel chart-panel">
           <div className="panel-heading">
             <div>
-              <h2>Your week, at a glance</h2>
+              <h2>Weekly activity</h2>
               <p>Completed habits vs. your schedule</p>
             </div>
             <span className="chart-legend">
@@ -919,17 +919,17 @@ function Dashboard({
           {analytics?.weekly.some((day) => day.scheduled > 0) ? (
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={analytics.weekly} barGap={5}>
+                <BarChart data={analytics.weekly} barGap={5} maxBarSize={36}>
                   <CartesianGrid stroke="#27303a" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    stroke="#788391"
+                    stroke="#a6a0bd"
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    stroke="#788391"
+                    stroke="#a6a0bd"
                     tickLine={false}
                     axisLine={false}
                     width={24}
@@ -945,8 +945,8 @@ function Dashboard({
                   <Bar
                     dataKey="completed"
                     name="Completed"
-                    fill="#a4e276"
-                    radius={[4, 4, 0, 0]}
+                    fill="#c1a4ff"
+                    radius={[7, 7, 2, 2]}
                   />
                 </BarChart>
               </ResponsiveContainer>
@@ -1791,13 +1791,13 @@ function AnalyticsPage({
                 <CartesianGrid stroke="#27303a" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  stroke="#788391"
+                  stroke="#a6a0bd"
                   tickLine={false}
                   axisLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  stroke="#788391"
+                  stroke="#a6a0bd"
                   tickLine={false}
                   axisLine={false}
                 />
@@ -1805,7 +1805,7 @@ function AnalyticsPage({
                 <Bar
                   dataKey="completed"
                   name="Completed"
-                  fill="#a4e276"
+                  fill="#c1a4ff"
                   radius={[5, 5, 0, 0]}
                 />
                 <Bar
@@ -1838,14 +1838,14 @@ function AnalyticsPage({
                 <CartesianGrid stroke="#27303a" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  stroke="#788391"
+                  stroke="#a6a0bd"
                   tickLine={false}
                   axisLine={false}
                 />
                 <YAxis
                   domain={[0, 100]}
                   unit="%"
-                  stroke="#788391"
+                  stroke="#a6a0bd"
                   tickLine={false}
                   axisLine={false}
                 />
@@ -1856,7 +1856,7 @@ function AnalyticsPage({
                 <Bar
                   dataKey="rate"
                   name="Consistency"
-                  fill="#a4e276"
+                  fill="#c1a4ff"
                   radius={[5, 5, 0, 0]}
                 />
               </BarChart>
@@ -2268,7 +2268,7 @@ function FormModal({
                 <input
                   name="color"
                   type="color"
-                  defaultValue={existingHabit?.color ?? "#a4e276"}
+                  defaultValue={existingHabit?.color ?? "#c1a4ff"}
                   className="color-input"
                 />
               </label>
@@ -2437,7 +2437,7 @@ function FormModal({
                 <input
                   name="color"
                   type="color"
-                  defaultValue={existingEvent?.color ?? "#a4e276"}
+                  defaultValue={existingEvent?.color ?? "#c1a4ff"}
                   className="color-input"
                 />
               </label>
